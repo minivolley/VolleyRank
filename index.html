@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VolleyRank</title>
+<meta name="apple-mobile-web-app-title" content="VolleyRank">
+<meta name="application-name" content="VolleyRank">
+<meta name="theme-color" content="#0f1d3a">
+<link rel="apple-touch-icon" sizes="180x180" href="icono-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icono-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  html,body{margin:0;height:100%;background:#0f1d3a;color:#fff;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+  main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;box-sizing:border-box;text-align:center}
+  img{width:140px;height:140px;border-radius:32px;background:#fff}
+  h1{margin:0;font-size:30px}h1 b{color:#e0384b}
+  a.btn,button{display:block;width:min(320px,90vw);padding:16px;border-radius:14px;border:0;font-size:18px;font-weight:700;text-decoration:none;cursor:pointer}
+  a.btn{background:#14b8a6;color:#fff}
+  button{background:#22325a;color:#fff}
+  p{margin:0;max-width:420px;color:#c9d3ea;line-height:1.45}
+  #how{display:none}
+</style>
+</head>
+<body>
+<main>
+  <img src="icono-180.png" alt="">
+  <h1>Volley<b>Rank</b></h1>
+  <a class="btn" id="go" href="https://script.google.com/macros/s/AKfycbw1tPifUqoVHisfpeqYfD-IysXekVtbAAf0Ndd_MdFIoFBfqEzGs-rYaYpzRmiELj-T/exec">Entrar a VolleyRank</a>
+  <button id="install" type="button">Instalar en este equipo</button>
+  <p id="how">Listo. Ahora en el iPad o iPhone toca <b>Compartir</b> y luego <b>Agregar a pantalla de inicio</b>.
+     En Android abre el menú <b>⋮</b> de Chrome y toca <b>Agregar a pantalla principal</b>.
+     Cuando abras el icono, entrarás directo a VolleyRank.</p>
+  <p>Entras con tu cuenta de Google, como siempre.</p>
+</main>
+<script>
+  var URL_VR = "https://script.google.com/macros/s/AKfycbw1tPifUqoVHisfpeqYfD-IysXekVtbAAf0Ndd_MdFIoFBfqEzGs-rYaYpzRmiELj-T/exec";
+  // Abierto desde el icono instalado: entra directo.
+  if (location.hash === '#app' && !sessionStorage.getItem('vr_back')) {
+    sessionStorage.setItem('vr_back', '1');
+    location.replace(URL_VR);
+  }
+  document.getElementById('install').onclick = function () {
+    history.replaceState(null, '', '#app');   // el icono guarda esta dirección y entra directo
+    document.getElementById('how').style.display = 'block';
+  };
+</script>
+</body>
+</html>
